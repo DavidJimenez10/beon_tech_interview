@@ -41,7 +41,7 @@ async def test(settings: Annotated[Settings, Depends(get_settings)], input):
         ("human", "{input}")
     ])
     chain = prompt | llm
-    await response = chain.ainvoke(
+    response = await chain.ainvoke(
             {"input": input}
         )
     return Response(content=f"{response}")
